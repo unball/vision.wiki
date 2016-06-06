@@ -20,9 +20,21 @@ The *identification* step requires an algorithm that operates on the output of a
 
 In the *tracking* step each tracked object takes the results from a given identification algorithm uses it to track itself.
 
+The information about each object (the algorithms it uses) is stored in a configuration file, `vision.yaml`. This file follows a predefined structure, that is described in detail on the next section.
+
 # How to use it <a name="How-to-use-it"></a>
 
-*Comming soon!*
+### Creating a segmentation algorithm:
+
+In order to create a segmentation algorithm, you need to create a class that contains the algorithm's implementation. This class has the following requirements:
+
+1. It needs to publicly inherit from the base class `SegmentationAlgorithm`;
+2. It needs to declare its own type, within its **public** members, using the macro `ALGORITHM_TYPE`;
+3. It needs to register itself as a segmentation algorithm, within its **private** members, using the macro `REGISTER_ALGORITHM_DEC`;
+4. It needs to complete the self-registration using the macro `REGISTER_ALGORITHM_DEF` on the class `.cpp` file.
+5. It needs to implement the `void run()` **public** method.
+
+If the algorithm requires any logic prior to its continuous execution in the `run()` method, the class may implement the `void init()` **public** method. The class should **not** implement a constructor.
 
 # Examples <a name="Examples"></a>
 
