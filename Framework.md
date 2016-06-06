@@ -6,11 +6,13 @@ The vision system used by the [unball](https://github.com/unball) team uses its 
 3. [How to use it](#How-to-use-it)
 4. [Examples](#Examples)
 
-# About the framework <a name="About"></a>
+<a name="About"></a>
+# About the framework
 
 The purpose of the framework is to provide a simple, highly customizable interface for the implementation of multiple object tracking algorithms.
 
-# How it works <a name="How-it-works"></a>
+<a name="How-it-works"></a>
+# How it works
 
 The framework consists of three steps: segmentation, identification and tracking. Both the segmentation and identification steps work by keeping lists of implemented algorithms. These algorithms are to be implemented by the user, and may be vastly different. The framework requires only that they follow a determined structure, that will be described ahead. This structure is, of course, extensible.
 
@@ -22,7 +24,8 @@ In the *tracking* step each tracked object takes the results from a given identi
 
 The information about each object (the algorithms it uses) is stored in a configuration file, `vision.yaml`. This file follows a predefined structure, that is described in detail on the next section.
 
-# How to use it <a name="How-to-use-it"></a>
+<a name="How-to-use-it"></a>
+# How to use it
 
 ### Creating a segmentation algorithm:
 
@@ -67,7 +70,8 @@ The first thing to note here is the `object_list` field. This field contains the
 
 Note that having the description for an object that is not on the object list will *not* result in error. This object, however, will not be tracked, and its algorithms will not be created if they're not being used by other objects.
 
-# Examples <a name="Examples"></a>
+<a name="Examples"></a>
+# Examples
 
 ## Example 1: Dummy algorithms
 
