@@ -104,3 +104,31 @@ Note the usage of the macro `REGISTER_ALGORITHM_DEF`. This macro completes the a
 
 Now, let's take a look at the DummyIdentificationAlgorithm class:
 
+`dummy_identification_algorithm.hpp`:
+``` c++
+class DummyIdentificationAlgorithm : public IdentificationAlgorithm
+{
+  public:
+    ALGORITHM_TYPE(DummyIdentificationAlgorithm);
+
+    void run();
+
+  private:
+    REGISTER_ALGORITHM_DEC(DummyIdentificationAlgorithm);
+};
+```
+This declaration is a lot like the segmentation algorithm. The macros in use serve the same purpose. Let's move on.
+
+`dummy_identification_algorithm.cpp`:
+``` c++
+#include <vision/dummy_identification_algorithm.hpp>
+
+REGISTER_ALGORITHM_DEF(DummyIdentificationAlgorithm);
+
+void DummyIdentificationAlgorithm::run()
+{
+    output_info_ = std::make_shared<IdentificationOutput>();
+    output_info_->object_center = cv::Point(10,10);
+}
+```
+Again, the implementation file resembles the previous segmentation one. A key difference here is the nature of the identification algorithm's output, as it is a shared pointer. This allows overriding of the identification output if you need it.
