@@ -50,6 +50,25 @@ In order to create an identification algorithm, you need to create a class to co
 
 Like the segmentation class , if the identification algorithm requires any logic prior to its continuous execution in the `run()` method, the class may implement the `void init()` **public** method. The class should **not** implement a constructor.
 
+### Creating a tracked object:
+
+In order to have the framework track an object, all you need to do is edit the configuration file, `vision.yaml`. Here is an example of this file:
+
+``` yaml
+vision:
+    object_list:
+     - "dummy_object"
+    dummy_object:
+        segmentation_algorithm: "DummySegmentationAlgorithm"
+        identification_algorithm: "DummyIdentificationAlgorithm"
+```
+
+The first thing to note here is the `object_list` field. This field contains the list of objects that are currently being tracked. After this field comes the description for each object. Within its description the object must inform the segmentation and identification algorithms it currently uses. Upon execution, the framework will parse this config file and create all objects on the `object_list`, as well as their algorithms.
+
+Note that having the description for an object that is not on the object list will *not* result in error. This object, however, will not be tracked, and its algorithms will not be created if they're not being used by other objects.
+
 # Examples <a name="Examples"></a>
 
-*Comming soon!*
+### Example 1: Dummy algorithms
+
+The framework contains two dummy algorithms, *DummySegmentationAlgorithm* 
