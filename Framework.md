@@ -12,7 +12,7 @@ The purpose of the framework is to provide a simple, highly customizable interfa
 
 # How it works <a name="How-it-works"></a>
 
-*Comming soon!*
+The framework consists of three steps: segmentation, identification and tracking. Both the segmentation and identification steps work by keeping lists of implemented algorithms. These algorithms are to be implemented by the user, and may be vastly different. The framework requires only that they follow a determined structure, that will be described on the next sections. The required structure is, of course, extensible.
 
 # How to use it <a name="How-to-use-it"></a>
 
