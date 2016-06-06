@@ -31,10 +31,24 @@ In order to create a segmentation algorithm, you need to create a class that con
 1. It needs to publicly inherit from the base class `SegmentationAlgorithm`;
 2. It needs to declare its own type, within its **public** members, using the macro `ALGORITHM_TYPE`;
 3. It needs to register itself as a segmentation algorithm, within its **private** members, using the macro `REGISTER_ALGORITHM_DEC`;
-4. It needs to complete the self-registration using the macro `REGISTER_ALGORITHM_DEF` on the class `.cpp` file.
+4. It needs to complete the self-registration using the macro `REGISTER_ALGORITHM_DEF` on the class' `.cpp` file.
 5. It needs to implement the `void run()` **public** method.
+6. It needs to write its output to the `cv::Mat output_image_` field.
 
 If the algorithm requires any logic prior to its continuous execution in the `run()` method, the class may implement the `void init()` **public** method. The class should **not** implement a constructor.
+
+### Creating an identification algorithm:
+
+In order to create an identification algorithm, you need to create a class to contain the algorithm's implementation. This class has the following requirements:
+
+1. It needs to publicly inherit from the base class `IdentificationAlgorithm`;
+2. It needs to declare its own type, within its **public** members, using the macro `ALGORITHM_TYPE`;
+3. It needs to register itself as a segmentation algorithm, within its **private** members, using the macro `REGISTER_ALGORITHM_DEC`;
+4. It needs to complete the self-registration using the macro `REGISTER_ALGORITHM_DEF` on the class' `.cpp` file.
+5. It needs to implement the `void run()` **public** method.
+6. It needs to write its output to the `std::shared_ptr<IdentificationOutput> output_info_` field.
+
+Like the segmentation class , if the identification algorithm requires any logic prior to its continuous execution in the `run()` method, the class may implement the `void init()` **public** method. The class should **not** implement a constructor.
 
 # Examples <a name="Examples"></a>
 
