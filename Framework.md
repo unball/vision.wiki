@@ -69,6 +69,38 @@ Note that having the description for an object that is not on the object list wi
 
 # Examples <a name="Examples"></a>
 
-### Example 1: Dummy algorithms
+## Example 1: Dummy algorithms
 
-The framework contains two dummy algorithms, *DummySegmentationAlgorithm* 
+The framework contains two dummy algorithms, *DummySegmentationAlgorithm* and *DummyIdentificationAlgorithm*. Let's first take a look at the dummy segmentation algorithm:
+
+`dummy_segmentation_algorithm.hpp`:
+``` c++
+class DummySegmentationAlgorithm : public SegmentationAlgorithm
+{
+  public:
+    ALGORITHM_TYPE(DummySegmentationAlgorithm);
+
+    void run();
+
+  private:
+    REGISTER_ALGORITHM_DEC(DummySegmentationAlgorithm);
+};
+```
+Note the usage of the macros `ALGORITHM_TYPE` and `REGISTER_ALGORITHM_DEC`. The first macro defines the algorithm's `name_` field, and the second one registers the class as a valid segmentation algorithm.
+
+`dummy_segmentation_algorithm.cpp`:
+``` c++
+#include <vision/dummy_segmentation_algorithm.hpp>
+
+REGISTER_ALGORITHM_DEF(DummySegmentationAlgorithm);
+
+void DummySegmentationAlgorithm::run()
+{
+    ROS_INFO("Running dummy segmentation algorithm");
+    RawImage::getInstance().getRawImage().copyTo(output_image_);
+}
+```
+Note the usage of the macro `REGISTER_ALGORITHM_DEF`. This macro completes the algorithm's registration as a valid algorithm. Also, note that the `run()` method doesn't actually do anything: it only copies the raw image as its output. 
+
+Now, let's take a look at the DummyIdentificationAlgorithm class:
+
