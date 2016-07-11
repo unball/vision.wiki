@@ -20,7 +20,7 @@ The *segmentation* step requires an algorithm that operates on the raw image giv
 
 The *identification* step requires an algorithm that operates on the output of a segmentation algorithm, and produces information about the object(s) whose position(s) are being identified.
 
-In the *tracking* step each tracked object takes the results from a given identification algorithm uses it to track itself.
+In the *tracking* step each tracked object takes the results from a given identification algorithm and uses it to track itself.
 
 The information about each object (the algorithms it uses) is stored in a configuration file, `vision.yaml`. This file follows a predefined structure, that is described in detail on the next section.
 
@@ -104,7 +104,7 @@ void DummySegmentationAlgorithm::run()
     RawImage::getInstance().getRawImage().copyTo(output_image_);
 }
 ```
-Note the usage of the macro `REGISTER_ALGORITHM_DEF`. This macro completes the algorithm's registration as a valid algorithm. Also, note that the `run()` method doesn't actually do anything: it only copies the raw image as its output. 
+Note the usage of the macro `REGISTER_ALGORITHM_DEF`. This macro completes the algorithm's registration as a valid algorithm. Also, note that the `run()` method doesn't actually do anything: it only copies the raw image as its output.
 
 Now, let's take a look at the DummyIdentificationAlgorithm class:
 
